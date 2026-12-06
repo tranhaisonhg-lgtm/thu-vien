@@ -61,10 +61,15 @@ header.hero{position:relative;padding:0;height:clamp(210px,32vw,320px);overflow:
 .hero .tho{position:absolute;left:0;right:0;bottom:0;z-index:5}
 .side{display:none}
 @media(min-width:1360px){
- .side{display:flex;flex-direction:column;gap:14px;position:fixed;top:350px;width:160px;z-index:1}
- .side.l{left:calc(50% - 680px)}.side.r{right:calc(50% - 680px)}
+ .side{display:flex;gap:12px;position:fixed;top:340px;z-index:1;--fw:150px;--fh:92px}
+ .side .sc{display:flex;flex-direction:column;gap:12px;width:var(--fw)}
+ .side .sc+.sc{display:none}
+ .side.l{right:calc(50% + 515px)}.side.r{left:calc(50% + 515px)}
 }
-.fr{position:relative;height:120px;border-radius:14px;overflow:hidden;border:3px solid var(--card);box-shadow:0 4px 14px rgba(90,40,10,.25);background:var(--bd)}
+@media(min-width:1600px){.side{--fw:130px;--fh:96px}.side .sc+.sc{display:flex}}
+@media(min-width:1800px){.side{--fw:165px;--fh:110px}}
+@media(min-width:1900px){.side{--fw:190px;--fh:120px}}
+.fr{position:relative;height:var(--fh);border-radius:14px;overflow:hidden;border:3px solid var(--card);box-shadow:0 4px 14px rgba(90,40,10,.25);background:var(--bd)}
 .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s}
 .fr img.on{opacity:1}
 .strip{margin:6px 0 16px}
@@ -276,7 +281,7 @@ chips();draw();drawDev();$('#dsq').addEventListener('input',drawDev);$('#dcat').
 /* ===== ẢNH TRANG TRÍ: banner trượt, 2 cột bên, dải ảnh chạy (ảnh nằm trong thư mục anh/) ===== */
 (function(){
 const BANNER=["b00","b30","b34","b27","b29","b32"];
-const TRAI=["t09","t14","t20","t24","t33","t36"],PHAI=["t25","t31","t37","t38","t23","t21"];
+const SIDE=["t09","t14","t20","t24","t33","t36","t25","t31","t37","t38","t23","t21","t00","t06","t08","t26","t27","t29","t30","t32","t34","t35","t01","t02","t03","t04","t05","t13","t16","t17","t22","t28"];
 const DAI=["t01","t02","t03","t04","t05","t13","t16","t17","t22","t28","t15","t18"];
 const src=n=>"anh/"+n+".jpg";
 const s2=document.getElementById("school2");if(s2&&window.CONFIG)s2.textContent=CONFIG.school;
@@ -291,11 +296,12 @@ go(0);auto();
 let x0=null;h.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
 h.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));auto()}x0=null});
 h.addEventListener("mouseenter",()=>clearInterval(tm));h.addEventListener("mouseleave",auto);
-function cot(el,ds,off){for(let k=0;k<3;k++){const f=document.createElement("div");f.className="fr";
- f.innerHTML='<img class="on" src="'+src(ds[k*2])+'" alt="" onerror="this.remove()"><img src="'+src(ds[k*2+1])+'" alt="" loading="lazy" onerror="this.remove()">';el.appendChild(f);
- const im=f.querySelectorAll("img");let j=0;
- setTimeout(()=>setInterval(()=>{if(im.length<2)return;j=1-j;im[0].classList.toggle("on",j===0);im[1].classList.toggle("on",j===1)},5000),k*1500+off)}}
-if(matchMedia("(min-width:1360px)").matches){cot(document.getElementById("sl"),TRAI,0);cot(document.getElementById("sr"),PHAI,800)}
+function cot(el,ds,off){for(let c=0;c<2;c++){const col=document.createElement("div");col.className="sc";el.appendChild(col);
+ for(let k=0;k<4;k++){const n=c*8+k*2,f=document.createElement("div");f.className="fr";
+  f.innerHTML='<img class="on" src="'+src(ds[n])+'" alt="" onerror="this.remove()"><img src="'+src(ds[n+1])+'" alt="" loading="lazy" onerror="this.remove()">';col.appendChild(f);
+  const im=f.querySelectorAll("img");let j=0;
+  setTimeout(()=>setInterval(()=>{if(im.length<2)return;j=1-j;im[0].classList.toggle("on",j===0);im[1].classList.toggle("on",j===1)},7000),(c*4+k)*900+off)}}}
+if(matchMedia("(min-width:1360px)").matches){cot(document.getElementById("sl"),SIDE.slice(0,16),0);cot(document.getElementById("sr"),SIDE.slice(16),450)}
 document.getElementById("tr").innerHTML=DAI.concat(DAI).map(n=>'<img src="'+src(n)+'" alt="Học sinh trường Sủng Máng" loading="lazy" onerror="this.remove()">').join("");
 })();
 </script>
