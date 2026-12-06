@@ -42,9 +42,56 @@ input{flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--bd);border
 #reg input,#reg textarea,#reg select{width:100%;min-width:0;flex:none;box-sizing:border-box;padding:10px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);font:inherit;color:inherit}
 #reg textarea{min-height:84px}
 #toast{z-index:9;position:fixed;left:12px;right:12px;bottom:calc(14px + env(safe-area-inset-bottom,0px));margin:auto;max-width:520px;padding:11px 14px;border-radius:10px;background:var(--tx);color:var(--bg);display:none;text-align:center}
+
+/* ===== TRANG TRÍ ẢNH (thêm mới) ===== */
+header.hero{position:relative;padding:0;height:clamp(210px,32vw,320px);overflow:hidden;background:var(--ac);touch-action:pan-y}
+.hero .s{position:absolute;inset:0;opacity:0;transition:opacity 1.2s ease}
+.hero .s.on{opacity:1}
+.hero .s img{width:100%;height:100%;object-fit:cover;object-position:center 35%}
+.hero::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(60,20,5,.45),rgba(60,20,5,.72))}
+.hero .tt{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0 16px 16px}
+.hero h1{font-size:clamp(28px,5vw,44px);line-height:1.2;text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.hero p{font-size:clamp(13px,2vw,16px);text-shadow:0 1px 6px rgba(0,0,0,.6);opacity:1}
+.dots{position:absolute;z-index:4;left:0;right:0;bottom:24px;display:flex;justify-content:center;gap:8px}
+.dots button{width:10px;height:10px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.5);cursor:pointer}
+.dots button.on{background:#fff;transform:scale(1.25)}
+.tho{height:14px;border-bottom:3px solid #f4c27a;background:
+ linear-gradient(135deg,transparent 40%,#f4c27a 40% 60%,transparent 60%) 0 0/14px 14px,
+ linear-gradient(45deg,transparent 40%,#e8a13a 40% 60%,transparent 60%) 0 0/14px 14px,#7a2a0a}
+.hero .tho{position:absolute;left:0;right:0;bottom:0;z-index:5}
+.side{display:none}
+@media(min-width:1360px){
+ .side{display:flex;flex-direction:column;gap:14px;position:fixed;top:350px;width:160px;z-index:1}
+ .side.l{left:calc(50% - 680px)}.side.r{right:calc(50% - 680px)}
+}
+.fr{position:relative;height:120px;border-radius:14px;overflow:hidden;border:3px solid var(--card);box-shadow:0 4px 14px rgba(90,40,10,.25);background:var(--bd)}
+.fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s}
+.fr img.on{opacity:1}
+.strip{margin:6px 0 16px}
+.strip .cap{font-size:13px;color:var(--mu);margin:0 0 8px;text-align:center}
+.mq{overflow:hidden;border-radius:14px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);mask-image:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.mq .tr{display:flex;gap:10px;width:max-content;animation:chay 70s linear infinite}
+.mq:hover .tr{animation-play-state:paused}
+.mq img{height:104px;width:auto;border-radius:10px;display:block}
+@keyframes chay{to{transform:translateX(calc(-50% - 5px))}}
+.card{transition:transform .25s,box-shadow .25s}
+.card:hover{transform:translateY(-4px);box-shadow:0 12px 26px rgba(120,50,10,.22)}
+.cover{overflow:hidden}
+.cover img{transition:transform .45s}
+.card:hover .cover img{transform:scale(1.06)}
+.acts button{transition:background .2s,color .2s,border-color .2s,filter .2s}
+.acts .p:hover{filter:brightness(1.15)}
+.acts button[data-r]{background:#fff4e0;color:#8a4b00;border-color:#f2cf94}
+.acts button[data-r]:hover{background:#e8a13a;color:#fff;border-color:#e8a13a}
+.acts button[data-z]:hover{background:#0068ff;color:#fff;border-color:#0068ff}
+.ft{margin-top:10px;background:#7a2a0a;color:#f6dcc0;text-align:center;font-size:13px}
+.ft p{margin:0;padding:14px 12px}
+@media(prefers-reduced-motion:reduce){.mq .tr{animation:none}.hero .s,.fr img,.card,.cover img{transition:none}}
 </style></head><body>
-<header><h1>📚 Góc sách mới</h1><p id="school"></p></header>
+<header class="hero" id="hero" aria-label="Ảnh hoạt động của trường"><div class="tt"><h1>📚 Góc sách mới</h1><p id="school"></p></div><div class="dots" id="dots"></div><div class="tho"></div></header>
+<aside class="side l" id="sl" aria-hidden="true"></aside><aside class="side r" id="sr" aria-hidden="true"></aside>
 <main>
+<section class="strip" aria-label="Hoạt động của học sinh"><p class="cap">Hoạt động của học sinh trường PTDTBT THCS Sủng Máng</p><div class="mq"><div class="tr" id="tr"></div></div></section>
 <div class="chips" id="tabs"><button class="chip on" data-v="b">📚 Mượn sách</button><button class="chip" data-v="d">🔧 Mượn thiết bị (giáo viên)</button></div>
 <div id="vb">
 <div class="bar"><input id="q" type="search" placeholder="Tìm tên sách, tác giả…"></div>
@@ -58,7 +105,7 @@ input{flex:1;min-width:180px;padding:10px 12px;border:1px solid var(--bd);border
 <div class="grid" id="dgrid"></div>
 <p class="note">Dành cho giáo viên: bấm “Đăng ký mượn”, điền phiếu rồi đến nhận thiết bị và trả đúng ngày hẹn.</p>
 </div>
-</main><div id="toast"></div>
+</main><footer class="ft"><div class="tho"></div><p id="school2"></p></footer><div id="toast"></div>
 <script src="config.js"></script>
 <script>
 /* ===== CẤU HÌNH: chỉ cần sửa phần này ===== */
@@ -224,4 +271,32 @@ document.addEventListener('click',e=>{const c=e.target.closest('[data-c]'),f=e.t
  if(v)view(v.dataset.v);else if(dv)openDev(+dv.dataset.d);else if(rd)readBook(+rd.dataset.r);else if(c){cat=c.dataset.c;chips();draw()}else if(f)form(+f.dataset.f);else if(z)zalo(+z.dataset.z)});
 $('#q').addEventListener('input',e=>{qs=e.target.value;draw()});
 chips();draw();drawDev();$('#dsq').addEventListener('input',drawDev);$('#dcat').addEventListener('change',drawDev);
-</script></body></html>
+</script>
+<script>
+/* ===== ẢNH TRANG TRÍ: banner trượt, 2 cột bên, dải ảnh chạy (ảnh nằm trong thư mục anh/) ===== */
+(function(){
+const BANNER=["b00","b30","b34","b27","b29","b32"];
+const TRAI=["t09","t14","t20","t24","t33","t36"],PHAI=["t25","t31","t37","t38","t23","t21"];
+const DAI=["t01","t02","t03","t04","t05","t13","t16","t17","t22","t28","t15","t18"];
+const src=n=>"anh/"+n+".jpg";
+const s2=document.getElementById("school2");if(s2&&window.CONFIG)s2.textContent=CONFIG.school;
+const h=document.getElementById("hero"),dots=document.getElementById("dots");let i=0,tm;
+const S=BANNER.map((n,k)=>{const d=document.createElement("div");d.className="s"+(k?"":" on");
+ d.innerHTML='<img src="'+src(n)+'" alt="Hoạt động của học sinh"'+(k?' loading="lazy"':'')+' onerror="this.remove()">';h.prepend(d);return d});
+const D=BANNER.map((_,k)=>{const b=document.createElement("button");b.setAttribute("aria-label","Ảnh "+(k+1));
+ b.onclick=()=>{go(k);auto()};dots.appendChild(b);return b});
+function go(k){i=(k+S.length)%S.length;S.forEach((s,j)=>s.classList.toggle("on",j===i));D.forEach((d,j)=>d.classList.toggle("on",j===i))}
+function auto(){clearInterval(tm);tm=setInterval(()=>go(i+1),4500)}
+go(0);auto();
+let x0=null;h.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
+h.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));auto()}x0=null});
+h.addEventListener("mouseenter",()=>clearInterval(tm));h.addEventListener("mouseleave",auto);
+function cot(el,ds,off){for(let k=0;k<3;k++){const f=document.createElement("div");f.className="fr";
+ f.innerHTML='<img class="on" src="'+src(ds[k*2])+'" alt="" onerror="this.remove()"><img src="'+src(ds[k*2+1])+'" alt="" loading="lazy" onerror="this.remove()">';el.appendChild(f);
+ const im=f.querySelectorAll("img");let j=0;
+ setTimeout(()=>setInterval(()=>{if(im.length<2)return;j=1-j;im[0].classList.toggle("on",j===0);im[1].classList.toggle("on",j===1)},5000),k*1500+off)}}
+if(matchMedia("(min-width:1360px)").matches){cot(document.getElementById("sl"),TRAI,0);cot(document.getElementById("sr"),PHAI,800)}
+document.getElementById("tr").innerHTML=DAI.concat(DAI).map(n=>'<img src="'+src(n)+'" alt="Học sinh trường Sủng Máng" loading="lazy" onerror="this.remove()">').join("");
+})();
+</script>
+</body></html>
