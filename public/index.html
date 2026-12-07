@@ -143,6 +143,13 @@ html{scroll-behavior:smooth}
 .dimg img{width:100%;height:100%;object-fit:cover;object-position:top;transition:transform .45s}
 .card:hover .dimg img{transform:scale(1.04)}
 .dn{position:absolute;right:8px;bottom:8px;background:rgba(0,0,0,.65);color:#fff;font:600 12px system-ui;padding:3px 8px;border-radius:99px}
+
+/* ===== GỬI BÀI (thêm mới) ===== */
+.dlg{max-height:92vh;overflow:auto}
+#reg .ck{display:flex;gap:8px;align-items:flex-start;font-size:13px;color:var(--mu);line-height:1.45}
+#reg .ck input{width:auto;flex:none;margin-top:3px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.bv-s{max-width:280px;margin:0 0 14px}
 </style></head><body>
 <header class="hero" id="hero" aria-label="Ảnh hoạt động của trường"><div class="tt"><h1>📚 Góc sách mới</h1><p id="school"></p></div><div class="dots" id="dots"></div><div class="tho"></div></header>
 <aside class="side l" id="sl" aria-hidden="true"></aside><aside class="side r" id="sr" aria-hidden="true"></aside>
@@ -162,7 +169,7 @@ html{scroll-behavior:smooth}
 <div class="grid" id="dgrid"></div>
 <p class="note">Dành cho giáo viên: bấm “Đăng ký mượn”, điền phiếu rồi đến nhận thiết bị và trả đúng ngày hẹn.</p>
 </div>
-<section class="bv" id="bai-viet" aria-label="Góc bài viết"><h2>✍️ Góc bài viết của học sinh và thầy cô</h2><p class="meta">Cảm nhận về sách, hoạt động thư viện và lời giới thiệu của thầy cô. Bạn muốn đăng bài? Gửi cho thầy cô phụ trách thư viện nhé!</p><div class="chips" id="bvchips"></div><div class="grid" id="bvgrid"></div></section><div id="pm" role="dialog" aria-modal="true"></div>
+<section class="bv" id="bai-viet" aria-label="Góc bài viết"><h2>✍️ Góc bài viết của học sinh và thầy cô</h2><p class="meta">Cảm nhận về sách, hoạt động thư viện và lời giới thiệu của thầy cô. Bạn muốn đăng bài? Bấm “Gửi bài”, thầy cô sẽ xem và đăng giúp bạn nhé!</p><div class="acts bv-s"><button class="p" id="sendpost">✍️ Gửi bài của bạn</button></div><div class="chips" id="bvchips"></div><div class="grid" id="bvgrid"></div></section><div id="pm" role="dialog" aria-modal="true"></div>
 </main><footer class="ft"><div class="tho"></div><p id="school2"></p></footer><div id="toast"></div>
 <script src="config.js"></script>
 <script>
@@ -502,7 +509,65 @@ document.addEventListener('click',e=>{
  const a=e.target.closest('[data-play]'),b=e.target.closest('[data-bl]'),c=e.target.closest('[data-bp]');
  if(a)play(+a.dataset.play);else if(b){loai=b.dataset.bl;chips();draw()}else if(c)read(+c.dataset.bp)});
 document.addEventListener('keydown',e=>{if(e.key==='Enter'){const c=e.target.closest&&e.target.closest('[data-bp]');if(c)read(+c.dataset.bp)}});
-feat();chips();draw();
+function dImg(u){u=String(u||'').trim();if(!u)return '';const m=/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:[^#]*&)?id=)([\w-]+)/.exec(u);if(m)return 'https://drive.google.com/thumbnail?id='+m[1]+'&sz=w1000';return /^https:\/\//i.test(u)?u:''}
+async function loadPosts(){try{if(!CONFIG.sheetUrl)return;
+ const r=await fetch(CONFIG.sheetUrl+(CONFIG.sheetUrl.indexOf('?')>-1?'&':'?')+'type=posts');const a=await r.json();if(!Array.isArray(a))return;
+ a.slice(0,60).forEach(x=>{if(!x||!x.t||!x.nd)return;POSTS.push({loai:LOAI.indexOf(x.loai)>-1?x.loai:LOAI[0],t:String(x.t),ten:String(x.ten||''),ngay:String(x.ngay||''),anh:dImg(x.anh),video:yt(x.video)?String(x.video):'',nd:String(x.nd)})});
+ draw()}catch(e){}}
+feat();chips();draw();loadPosts();
+})();
+</script>
+<script>
+/* ===== GỬI BÀI: học sinh, thầy cô điền form → Google Sheet (trạng thái "Chờ duyệt") ===== */
+(function(){
+const $=s=>document.querySelector(s);
+const LHS=["Cảm nhận sách","Hoạt động thư viện"],LGV=["Cảm nhận sách","Hoạt động thư viện","Thầy cô giới thiệu"];
+const opt=a=>a.map(x=>'<option>'+x+'</option>').join('');
+function openPost(){
+ let d=document.getElementById('reg');if(d)d.remove();d=document.createElement('div');d.id='reg';
+ d.innerHTML='<div class="dlg"><h3>✍️ Gửi bài cho Góc bài viết</h3>'+
+  '<select id="pgr"><option>Học sinh</option><option>Giáo viên</option></select>'+
+  '<input id="pgn" placeholder="Họ và tên" autocomplete="name" maxlength="60">'+
+  '<input id="pgl" placeholder="Lớp (ví dụ 8A1)" maxlength="10">'+
+  '<select id="pgt" style="display:none">'+teamOpts()+'</select>'+
+  '<select id="pgk">'+opt(LHS)+'</select>'+
+  '<input id="pgh" placeholder="Tiêu đề bài viết" maxlength="100">'+
+  '<textarea id="pgc" placeholder="Nội dung bài viết (từ 50 chữ trở lên)" maxlength="3000" style="min-height:140px"></textarea>'+
+  '<input id="pga" type="url" placeholder="Link ảnh Google Drive (không bắt buộc)" maxlength="300">'+
+  '<input id="pgv" type="url" placeholder="Link video YouTube (không bắt buộc)" maxlength="200">'+
+  '<input id="pgp" type="tel" inputmode="numeric" placeholder="SĐT để thầy cô liên hệ (không công khai, không bắt buộc)" maxlength="12">'+
+  '<input class="hp" id="pgw" tabindex="-1" autocomplete="off" aria-hidden="true">'+
+  '<label class="ck"><input type="checkbox" id="pgok"><span>Bài do mình tự viết; ảnh, video (nếu có) đã được phép đăng. Họ tên và lớp sẽ hiện cùng bài. Bài chỉ hiện sau khi thầy cô duyệt.</span></label>'+
+  '<div class="acts"><button class="p" id="pgs">Gửi bài</button><button id="pgx">Đóng</button></div></div>';
+ document.body.appendChild(d);
+ $('#pgx').onclick=()=>d.remove();
+ $('#pgr').addEventListener('change',()=>{const t=$('#pgr').value==='Giáo viên';
+  $('#pgl').style.display=t?'none':'';$('#pgt').style.display=t?'':'none';$('#pgk').innerHTML=opt(t?LGV:LHS)});
+ $('#pgs').onclick=async()=>{
+  const role=$('#pgr').value,name=$('#pgn').value.trim(),lop=(role==='Giáo viên'?$('#pgt').value:$('#pgl').value.trim()),
+   loai=$('#pgk').value,t=$('#pgh').value.trim(),nd=$('#pgc').value.trim(),anh=$('#pga').value.trim(),video=$('#pgv').value.trim(),
+   phone=$('#pgp').value.replace(/[\s.\-]/g,'');
+  if(!name)return toast('Hãy điền họ tên.');
+  if(!lop)return toast(role==='Giáo viên'?'Hãy chọn tổ bộ môn.':'Hãy điền lớp.');
+  if(t.length<5)return toast('Hãy điền tiêu đề bài viết.');
+  if(nd.split(/\s+/).length<50)return toast('Bài viết cần từ 50 chữ trở lên.');
+  if(anh&&!/^https:\/\//i.test(anh))return toast('Link ảnh phải bắt đầu bằng https://');
+  if(video&&!/(youtu\.be\/|youtube\.com\/)/i.test(video))return toast('Link video phải là link YouTube.');
+  if(phone&&!/^0\d{9}$/.test(phone))return toast('Số điện thoại gồm 10 chữ số, bắt đầu bằng số 0.');
+  if(!$('#pgok').checked)return toast('Hãy tích vào ô cam đoan ở cuối form.');
+  if(!CONFIG.sheetUrl)return toast('Thư viện chưa cài đường dẫn trang tính.');
+  try{const last=+localStorage.getItem('pg_t')||0;if(Date.now()-last<60000)return toast('Bạn vừa gửi bài xong, hãy đợi 1 phút rồi gửi tiếp.')}catch(e){}
+  const btn=$('#pgs');btn.disabled=true;btn.textContent='Đang gửi…';
+  try{
+   if(!$('#pgw').value)await fetch(CONFIG.sheetUrl,{method:'POST',mode:'no-cors',body:new URLSearchParams({type:'post',role,loai,name,lop,t,nd,anh,video,phone})});
+   try{localStorage.setItem('pg_t',String(Date.now()))}catch(e){}
+   const dlg=d.querySelector('.dlg');dlg.innerHTML='<h3></h3><p class="meta" style="font-size:15px"></p><div class="acts"><button class="p" id="pgx2">Xong</button></div>';
+   dlg.querySelector('h3').textContent='Đã gửi bài ✔';
+   dlg.querySelector('p').textContent='Cảm ơn bạn! Thầy cô sẽ đọc bài và đăng lên Góc bài viết sau khi duyệt.';
+   $('#pgx2').onclick=()=>d.remove();
+  }catch(e){btn.disabled=false;btn.textContent='Gửi bài';toast('Chưa gửi được, hãy kiểm tra mạng rồi thử lại.')}
+ }}
+document.addEventListener('click',e=>{if(e.target.closest('#sendpost'))openPost()});
 })();
 </script>
 </body></html>
