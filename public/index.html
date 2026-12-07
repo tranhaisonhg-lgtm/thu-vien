@@ -61,10 +61,12 @@ header.hero{position:relative;padding:0;height:clamp(210px,32vw,320px);overflow:
 .hero .tho{position:absolute;left:0;right:0;bottom:0;z-index:5}
 .side{display:none}
 @media(min-width:1360px){
- .side{display:flex;flex-direction:column;gap:14px;position:fixed;top:350px;width:160px;z-index:1}
+ .side{display:flex;flex-direction:row;gap:12px;position:fixed;top:340px;z-index:1}
+ .side .col{display:flex;flex-direction:column;gap:14px;width:160px}
  .side.l{left:calc(50% - 680px)}.side.r{right:calc(50% - 680px)}
 }
-.fr{position:relative;height:120px;border-radius:14px;overflow:hidden;border:3px solid var(--card);box-shadow:0 4px 14px rgba(90,40,10,.25);background:var(--bd)}
+@media(min-width:1700px){.side.l{left:calc(50% - 842px)}.side.r{right:calc(50% - 842px)}}
+.fr{position:relative;height:112px;border-radius:14px;overflow:hidden;border:3px solid var(--card);box-shadow:0 4px 14px rgba(90,40,10,.25);background:var(--bd)}
 .fr img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.4s}
 .fr img.on{opacity:1}
 .strip{margin:6px 0 16px}
@@ -342,11 +344,15 @@ go(0);auto();
 let x0=null;h.addEventListener("touchstart",e=>{x0=e.touches[0].clientX},{passive:true});
 h.addEventListener("touchend",e=>{if(x0===null)return;const dx=e.changedTouches[0].clientX-x0;if(Math.abs(dx)>40){go(i+(dx<0?1:-1));auto()}x0=null});
 h.addEventListener("mouseenter",()=>clearInterval(tm));h.addEventListener("mouseleave",auto);
-function cot(el,ds,off){for(let k=0;k<3;k++){const f=document.createElement("div");f.className="fr";
- f.innerHTML='<img class="on" src="'+src(ds[k*2])+'" alt="" onerror="this.remove()"><img src="'+src(ds[k*2+1])+'" alt="" loading="lazy" onerror="this.remove()">';el.appendChild(f);
- const im=f.querySelectorAll("img");let j=0;
- setTimeout(()=>setInterval(()=>{if(im.length<2)return;j=1-j;im[0].classList.toggle("on",j===0);im[1].classList.toggle("on",j===1)},5000),k*1500+off)}}
-if(matchMedia("(min-width:1360px)").matches){cot(document.getElementById("sl"),TRAI,0);cot(document.getElementById("sr"),PHAI,800)}
+function cot(el,ds,sp,off){const nc=matchMedia("(min-width:1700px)").matches?2:1;
+ for(let c=0;c<nc;c++){const col=document.createElement("div");col.className="col";el.appendChild(col);
+  for(let k=0;k<4;k++){const n=c*4+k,f=document.createElement("div");f.className="fr";
+   f.innerHTML='<img class="on" src="'+src(ds[n])+'" alt="" onerror="this.remove()"><img src="'+src(sp[n])+'" alt="" loading="lazy" onerror="this.remove()">';col.appendChild(f);
+   const im=f.querySelectorAll("img");let j=0;
+   setTimeout(()=>setInterval(()=>{if(im.length<2)return;j=1-j;im[0].classList.toggle("on",j===0);im[1].classList.toggle("on",j===1)},5000),n*900+off)}}}
+if(matchMedia("(min-width:1360px)").matches){
+ cot(document.getElementById("sl"),["t09","t14","t20","t24","t33","t36","t06","t07"],["t11","t12","t19","t26","t35","t01","t02","t03"],0);
+ cot(document.getElementById("sr"),["t25","t31","t37","t38","t23","t21","t08","t10"],["t12","t11","t26","t19","t35","t04","t05","t13"],700)}
 document.getElementById("tr").innerHTML=DAI.concat(DAI).map(n=>'<img src="'+src(n)+'" alt="Học sinh trường Sủng Máng" loading="lazy" onerror="this.remove()">').join("");
 })();
 </script>
