@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="vi"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Góc sách mới – Thư viện trường</title>
+<title>Thư viện số trường học – THCS Sủng Máng</title>
 <style>
 :root{--bg:#fbf7ef;--card:#fff;--tx:#1f2937;--mu:#6b7280;--ac:#9a3412;--on:#fff;--bd:#e8e0d0;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1a1714;--card:#25211c;--tx:#f3efe8;--mu:#a8a29e;--ac:#fb923c;--on:#1a1714;--bd:#3a342c;color-scheme:dark}}
@@ -223,7 +223,7 @@ nav#sl.side{display:none}
 #reg .lnk2{border:0;background:none;color:var(--ac);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px 0;align-self:flex-start}
 #reg .acts button{flex:1}
 </style></head><body>
-<header class="hero" id="hero" aria-label="Ảnh hoạt động của trường"><div class="tt"><h1>📚 Góc sách mới</h1><p id="school"></p></div><div class="dots" id="dots"></div><div class="tho"></div><div class="acct" id="acct"></div></header>
+<header class="hero" id="hero" aria-label="Ảnh hoạt động của trường"><div class="tt"><h1>📚 Thư viện số trường học</h1><p id="school"></p></div><div class="dots" id="dots"></div><div class="tho"></div><div class="acct" id="acct"></div></header>
 <nav class="side l" id="sl" aria-label="Menu tài liệu"></nav><aside class="side r" id="sr" aria-hidden="true"></aside>
 <main>
 <section class="sf" id="sf" aria-label="Giới thiệu sách tháng"></section>
@@ -255,7 +255,7 @@ nav#sl.side{display:none}
 <script>
 /* ===== CẤU HÌNH: chỉ cần sửa phần này ===== */
 const CONFIG={
-  school:"Thư viện trường PTDTBT THCS Sủng Máng",
+  school:"Trường PTDTBT THCS Sủng Máng",
   hours:"[điền giờ mở cửa]",
   docsUrl:(window.DOCS_URL||""),   // link Apps Script của file "Tài liệu giáo viên" (khai báo trong config.js)
   sheetUrl:(window.SHEET_URL||""),   // link Apps Script nằm trong file config.js, không cần sửa ở đây
@@ -460,19 +460,19 @@ function drawDev(){
  $('#dgrid').innerHTML=f.slice((pgD-1)*PER,pgD*PER).map(({x,i})=>`<div class="card">${x.imgs&&x.imgs.length?`<button class="dimg" data-dg="${i}" aria-label="Xem ảnh ${esc(x.t)}"><img src="${esc(x.imgs[0])}" alt="" loading="lazy" onerror="this.parentNode.remove()">${x.imgs.length>1?`<span class="dn">${x.imgs.length} ảnh</span>`:''}</button>`:''}<div class="body"><h3>${esc(x.t)}</h3><div class="meta">${esc([x.m,x.g].filter(Boolean).join(' · '))}${x.sl?' · Có '+esc(x.sl)+(x.u?' '+esc(x.u.toLowerCase()):''):''}</div><div class="desc">${esc(x.d||'')}</div><div class="acts"><button class="p" data-d="${i}">Đăng ký mượn</button></div></div></div>`).join('')
   ||'<div class="empty">Không thấy thiết bị trong danh mục.<br><br><button class="p" data-d="-1">➕ Đăng ký mượn “'+esc($('#dsq').value.trim()||'thiết bị khác')+'” (ngoài danh mục)</button></div>';$('#dpager').innerHTML=pager(pgD,pages,'d')}
 function openDev(i){const cu=i<0,x=cu?{t:($('#dsq').value||'').trim()}:EQUIP[i],max=cu?99:(x.sl||99);let d=document.getElementById('reg');if(d)d.remove();d=document.createElement('div');d.id='reg';
- d.innerHTML='<div class="dlg"><h3></h3>'+(cu?'<input id="di" placeholder="Tên thiết bị cần mượn" maxlength="100">':'')+'<input id="dn" placeholder="Họ tên giáo viên" autocomplete="name" maxlength="60"><select id="dc">'+campusOpts()+'</select><select id="dd">'+teamOpts()+'</select><label class="meta" for="dq">Số lượng (tối đa '+max+')</label><input id="dq" type="number" inputmode="numeric" min="1" max="'+max+'" value="1"><label class="meta" for="df">Ngày mượn</label><input id="df" type="date"><label class="meta" for="dt">Ngày hẹn trả</label><input id="dt" type="date"><input id="dm" placeholder="Mục đích / tiết dạy (không bắt buộc)" maxlength="100"><div class="acts"><button class="p" id="rs">Đăng ký</button><button id="rx">Đóng</button></div></div>';
+ d.innerHTML='<div class="dlg"><h3></h3>'+(cu?'<input id="di" placeholder="Tên thiết bị cần mượn" maxlength="100">':'')+'<input id="dn" placeholder="Họ tên giáo viên" autocomplete="name" maxlength="60"><select id="dc">'+campusOpts()+'</select><select id="dd">'+teamOpts()+'</select><label class="meta" for="dqty">Số lượng (tối đa '+max+')</label><input id="dqty" type="number" inputmode="numeric" min="1" max="'+max+'" value="1"><label class="meta" for="df">Ngày mượn</label><input id="df" type="date"><label class="meta" for="dt">Ngày hẹn trả</label><input id="dt" type="date"><input id="dm" placeholder="Mục đích / tiết dạy (không bắt buộc)" maxlength="100"><div class="acts"><button class="p" id="rs">Đăng ký</button><button id="rx">Đóng</button></div></div>';
  document.body.appendChild(d);d.querySelector('h3').textContent=cu?'Mượn thiết bị ngoài danh mục':'Mượn thiết bị: '+x.t;if(cu){$('#di').value=x.t;$('#dm').maxLength=80}
- $('#df').value=todayStr();$('#df').min=todayStr();$('#dt').value=todayStr();$('#dt').min=todayStr();
+ $('#dqty').addEventListener('focus',e=>e.target.select());$('#df').value=todayStr();$('#df').min=todayStr();$('#dt').value=todayStr();$('#dt').min=todayStr();
  $('#df').addEventListener('change',()=>{if($('#dt').value<$('#df').value)$('#dt').value=$('#df').value;$('#dt').min=$('#df').value});
  $('#rx').onclick=()=>d.remove();
  $('#rs').onclick=async()=>{
-  const teacher=$('#dn').value.trim(),dept=$('#dd').value,qty=parseInt($('#dq').value,10),from=$('#df').value,to=$('#dt').value,note=$('#dm').value.trim();
+  const teacher=$('#dn').value.trim(),dept=$('#dd').value,qty=parseInt($('#dqty').value,10),from=$('#df').value,to=$('#dt').value,note=$('#dm').value.trim();
   const campus=$('#dc').value,name=cu?$('#di').value.trim():x.t;
   if(!name)return toast('Hãy điền tên thiết bị.');
   if(!teacher)return toast('Hãy điền họ tên giáo viên.');
   if(!campus)return toast('Hãy chọn phân hiệu.');
   if(!dept)return toast('Hãy chọn tổ bộ môn.');
-  if(!(qty>=1&&qty<=max))return toast('Số lượng phải từ 1 đến '+max+'.');
+  if(!(qty>=1&&qty<=max))return toast('Bạn đang nhập số lượng '+($('#dqty').value||'trống')+'. Chỉ mượn được từ 1 đến '+max+'.');
   if(!from||!to)return toast('Hãy chọn ngày mượn và ngày hẹn trả.');
   if(from<todayStr())return toast('Ngày mượn không được trước hôm nay.');
   if(to<from)return toast('Ngày hẹn trả phải sau hoặc cùng ngày mượn.');
@@ -500,7 +500,7 @@ const BANNER=["b00","b30","b34","b27","b29","b32"];
 const TRAI=["t09","t14","t20","t24","t33","t36"],PHAI=["t25","t31","t37","t38","t23","t21"];
 const DAI=["t01","t02","t03","t04","t05","t13","t16","t17","t22","t28","t15","t18"];
 const src=n=>"anh/"+n+".jpg";
-const s2=document.getElementById("school2");if(s2&&window.CONFIG)s2.textContent=CONFIG.school;
+const s2=document.getElementById("school2");if(s2&&window.CONFIG)s2.textContent='Thư viện số trường học · '+CONFIG.school;
 const h=document.getElementById("hero"),dots=document.getElementById("dots");let i=0,tm;
 const S=BANNER.map((n,k)=>{const d=document.createElement("div");d.className="s"+(k?"":" on");
  d.innerHTML='<img src="'+src(n)+'" alt="Hoạt động của học sinh"'+(k?' loading="lazy"':'')+' onerror="this.remove()">';h.prepend(d);return d});
