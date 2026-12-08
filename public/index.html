@@ -162,14 +162,74 @@ html{scroll-behavior:smooth}
 .pager button.on{background:var(--ac);color:var(--on);border-color:var(--ac);font-weight:700}
 .pager button:disabled{opacity:.4;cursor:default}
 .pager span{align-self:center;color:var(--mu)}
+
+/* ===== TÀI KHOẢN + KHO TÀI LIỆU (thêm mới) ===== */
+.acct{position:absolute;top:10px;right:12px;z-index:6;display:flex;gap:8px;align-items:center;flex-wrap:wrap;justify-content:flex-end;max-width:calc(100% - 24px)}
+.acct button{padding:7px 14px;border-radius:99px;border:1px solid rgba(255,255,255,.6);background:rgba(0,0,0,.28);color:#fff;cursor:pointer;font-size:14px;backdrop-filter:blur(4px)}
+.acct button:hover{background:rgba(255,255,255,.25)}
+.acct button.pri{background:#fff;color:#9a3412;border-color:#fff;font-weight:600}
+.acct button.pri:hover{background:#fff4e0}
+.acct .who{color:#fff;font-size:14px;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+@media(max-width:640px){.acct{top:8px;right:8px;gap:6px}.acct button{padding:6px 11px;font-size:13px}.acct .who{display:none}}
+.btnp{background:var(--ac);color:var(--on);border:1px solid var(--ac);border-radius:10px;padding:10px 16px;cursor:pointer;font-weight:600}
+.btnp:hover{filter:brightness(1.15)}
+.btnp:disabled{opacity:.6;cursor:default}
+.dhead h2{margin:4px 0 2px;font:700 22px Georgia,"Times New Roman",serif;color:var(--ac)}
+.dhead .meta{margin:0 0 12px;font-size:14px}
+.dwrap{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;align-items:start}
+.dmenu{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px 10px 10px;position:sticky;top:8px}
+.dmenu>summary{cursor:pointer;font-weight:700;padding:8px 2px;list-style:none;color:var(--ac)}
+.dmenu>summary::-webkit-details-marker{display:none}
+.dm-s{font:700 11px system-ui;letter-spacing:.06em;text-transform:uppercase;color:var(--mu);margin:12px 4px 4px}
+.dm-i{display:flex;justify-content:space-between;align-items:center;gap:6px;width:100%;text-align:left;border:0;background:none;padding:7px 8px;border-radius:8px;cursor:pointer;font-size:14px;line-height:1.3;color:inherit}
+.dm-i b{font-weight:600;font-size:12px;color:var(--mu);flex:none}
+.dm-i:hover{background:rgba(232,161,58,.18)}
+.dm-i.on{background:var(--ac);color:var(--on)}
+.dm-i.on b{color:inherit;opacity:.85}
+.dm-i.sub{padding-left:22px;font-size:13px}
+.dm-h{font:700 16px Georgia,"Times New Roman",serif;color:var(--ac);padding:2px 4px 6px}
+.dm-up{width:100%;margin:2px 0 4px}
+.dmain{min-width:0}
+.dmenu .dm-h{display:none}
+@media(max-width:759px){.dwrap{grid-template-columns:minmax(0,1fr)}.dmenu{position:static}}
+@media(min-width:1360px){.dwrap{display:block}.dwrap>.dmenu{display:none}}
+nav#sl.side{display:none}
+@media(min-width:1360px){
+ nav#sl.side{display:block;box-sizing:border-box;width:176px;top:340px;max-height:calc(100vh - 362px);overflow:auto;background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:8px 8px 10px;box-shadow:0 4px 14px rgba(90,40,10,.18)}
+ nav#sl .dm-i{font-size:13px;padding:6px 7px}nav#sl .dm-i.sub{padding-left:18px;font-size:12.5px}
+}
+@media(min-width:1700px){nav#sl.side{width:290px}nav#sl .dm-i{font-size:14px}}
+.dsum{display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:14px;color:var(--mu);margin:2px 0 12px}
+.dsum b{color:var(--tx)}
+.dsum button{border:0;background:none;color:var(--ac);text-decoration:underline;cursor:pointer;padding:0}
+.dc .dc-t{display:flex;align-items:center;gap:8px}
+.dc-i{font-size:26px;line-height:1}
+.dc .body h3{font-size:16px;line-height:1.35}
+.dc .desc{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.fl2{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px dashed var(--bd);font-size:13px}
+.fl2 span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.dac{flex:none;padding:5px 10px;border-radius:8px;border:1px solid var(--bd);background:var(--card);cursor:pointer;font-size:13px;text-decoration:none;color:inherit;white-space:nowrap}
+.dac:hover{border-color:var(--ac);color:var(--ac)}
+.dac.x{color:#b91c1c}
+.dlock{font-size:13px;color:var(--mu);border-top:1px dashed var(--bd);padding-top:8px}
+.udz{border:2px dashed var(--ac);border-radius:12px;padding:16px 10px;text-align:center;color:var(--mu);cursor:pointer;font-size:14px;line-height:1.45}
+.udz.on{background:#fff4e0;color:#8a4b00}
+.udz b{color:var(--ac)}
+.ufl{display:flex;flex-direction:column;gap:4px;font-size:13px}
+.ufl div{display:flex;gap:8px;align-items:center;background:var(--bg);border:1px solid var(--bd);border-radius:8px;padding:5px 8px}
+.ufl span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ufl button{border:0;background:none;color:#b91c1c;cursor:pointer;font-size:16px;padding:0 4px}
+#reg .lbl{font-size:13px;color:var(--mu);margin:4px 2px -2px}
+#reg .lnk2{border:0;background:none;color:var(--ac);text-decoration:underline;cursor:pointer;font-size:14px;padding:4px 0;align-self:flex-start}
+#reg .acts button{flex:1}
 </style></head><body>
-<header class="hero" id="hero" aria-label="Ảnh hoạt động của trường"><div class="tt"><h1>📚 Góc sách mới</h1><p id="school"></p></div><div class="dots" id="dots"></div><div class="tho"></div></header>
-<aside class="side l" id="sl" aria-hidden="true"></aside><aside class="side r" id="sr" aria-hidden="true"></aside>
+<header class="hero" id="hero" aria-label="Ảnh hoạt động của trường"><div class="tt"><h1>📚 Góc sách mới</h1><p id="school"></p></div><div class="dots" id="dots"></div><div class="tho"></div><div class="acct" id="acct"></div></header>
+<nav class="side l" id="sl" aria-label="Menu tài liệu"></nav><aside class="side r" id="sr" aria-hidden="true"></aside>
 <main>
 <section class="sf" id="sf" aria-label="Giới thiệu sách tháng"></section>
 <section class="bv" id="bai-viet" aria-label="Góc bài viết"><h2>✍️ Góc bài viết của học sinh và thầy cô</h2><p class="meta">Cảm nhận về sách, hoạt động thư viện và lời giới thiệu của thầy cô. Bạn muốn đăng bài? Bấm “Gửi bài”, thầy cô sẽ xem và đăng giúp bạn nhé!</p><div class="acts bv-s"><button class="p" id="sendpost">✍️ Gửi bài của bạn</button></div><div class="chips" id="bvchips"></div><div class="grid" id="bvgrid"></div></section>
 <section class="strip" aria-label="Hoạt động của học sinh"><p class="cap">Hoạt động của học sinh trường PTDTBT THCS Sủng Máng</p><div class="mq"><div class="tr" id="tr"></div></div></section>
-<div class="chips" id="tabs"><button class="chip on" data-v="b">📚 Mượn sách</button><button class="chip" data-v="d">🔧 Mượn thiết bị (giáo viên)</button><a class="chip" href="#bai-viet" style="text-decoration:none;color:inherit">✍️ Góc bài viết</a></div>
+<div class="chips" id="tabs"><button class="chip on" data-v="b">📚 Mượn sách</button><button class="chip" data-v="d">🔧 Mượn thiết bị (giáo viên)</button><button class="chip" data-v="t">📁 Tài liệu</button><a class="chip" href="#bai-viet" style="text-decoration:none;color:inherit">✍️ Góc bài viết</a></div>
 <div id="vb">
 <div class="bar"><input id="q" type="search" placeholder="Tìm tên sách, tác giả…"></div>
 <div class="chips" id="chips"></div>
@@ -182,6 +242,13 @@ html{scroll-behavior:smooth}
 <div class="grid" id="dgrid"></div><div class="pager" id="dpager"></div>
 <p class="note">Dành cho giáo viên: bấm “Đăng ký mượn”, điền phiếu rồi đến nhận thiết bị và trả đúng ngày hẹn.</p>
 </div>
+<div id="vt" style="display:none">
+<div class="dhead"><h2>📁 Kho tài liệu của thầy cô</h2><p class="meta">Giáo án, kế hoạch bài dạy, bài giảng điện tử theo từng môn học cấp THCS (Chương trình GDPT 2018). Giáo viên đăng nhập để đăng tài liệu.</p></div>
+<div class="dwrap"><details class="dmenu" id="dmenu" open></details>
+<div class="dmain"><div class="bar"><input id="dq" type="search" placeholder="Tìm tên tài liệu, người đăng…" aria-label="Tìm tài liệu"><button class="btnp" data-au="post">⬆ Đăng tài liệu</button></div>
+<div class="chips" id="dkhoi"></div><div class="dsum" id="dsum"></div>
+<div class="grid" id="dgrid2"></div><div class="pager" id="dpager2"></div></div></div>
+</div>
 <div id="pm" role="dialog" aria-modal="true"></div>
 </main><footer class="ft"><div class="tho"></div><p id="school2"></p></footer><div id="toast"></div>
 <script src="config.js"></script>
@@ -190,6 +257,7 @@ html{scroll-behavior:smooth}
 const CONFIG={
   school:"Thư viện trường PTDTBT THCS Sủng Máng",
   hours:"[điền giờ mở cửa]",
+  docsUrl:(window.DOCS_URL||""),   // link Apps Script của file "Tài liệu giáo viên" (khai báo trong config.js)
   sheetUrl:(window.SHEET_URL||""),   // link Apps Script nằm trong file config.js, không cần sửa ở đây
   campuses:["Trường chính","Phân hiệu 1","Phân hiệu 2"],  // tên các điểm trường/phân hiệu (sửa cho đúng)
   teams:["Tổ KHTN","Tổ KHXH","Tổ bộ môn chung"],  // danh sách tổ bộ môn (hiện ở ô chọn của giáo viên)
@@ -418,7 +486,7 @@ function openDev(i){const cu=i<0,x=cu?{t:($('#dsq').value||'').trim()}:EQUIP[i],
    $('#rx2').onclick=()=>d.remove();
   }catch(e){btn.disabled=false;btn.textContent='Đăng ký';toast('Chưa gửi được, hãy kiểm tra mạng rồi thử lại.')}
  }}
-function view(v){$('#vb').style.display=v==='b'?'':'none';$('#vd').style.display=v==='d'?'':'none';
+function view(v){$('#vb').style.display=v==='b'?'':'none';$('#vd').style.display=v==='d'?'':'none';$('#vt').style.display=v==='t'?'':'none';if(v==='t'&&window.docsShow)window.docsShow();
  document.querySelectorAll('#tabs .chip').forEach(t=>t.classList.toggle('on',t.dataset.v===v))}
 document.addEventListener('click',e=>{const c=e.target.closest('[data-c]'),f=e.target.closest('[data-f]'),z=e.target.closest('[data-z]'),v=e.target.closest('[data-v]'),dv=e.target.closest('[data-d]'),rd=e.target.closest('[data-r]');
  if(v)view(v.dataset.v);else if(dv)openDev(+dv.dataset.d);else if(rd)readBook(+rd.dataset.r);else if(c){cat=c.dataset.c;pg=1;chips();draw()}else if(f)form(+f.dataset.f);else if(z)zalo(+z.dataset.z)});
@@ -451,7 +519,6 @@ function cot(el,ds,sp,off){const nc=matchMedia("(min-width:1700px)").matches?2:1
    const im=f.querySelectorAll("img");let j=0;
    setTimeout(()=>setInterval(()=>{if(im.length<2)return;j=1-j;im[0].classList.toggle("on",j===0);im[1].classList.toggle("on",j===1)},5000),n*900+off)}}}
 if(matchMedia("(min-width:1360px)").matches){
- cot(document.getElementById("sl"),["t09","t14","t20","t24","t33","t36","t06","t07"],["t11","t12","t19","t26","t35","t01","t02","t03"],0);
  cot(document.getElementById("sr"),["t25","t31","t37","t38","t23","t21","t08","t10"],["t12","t11","t26","t19","t35","t04","t05","t13"],700)}
 document.getElementById("tr").innerHTML=DAI.concat(DAI).map(n=>'<img src="'+src(n)+'" alt="Học sinh trường Sủng Máng" loading="lazy" onerror="this.remove()">').join("");
 })();
@@ -594,6 +661,219 @@ document.addEventListener('click',e=>{if(e.target.closest('#sendpost'))openPost(
 })();
 </script>
 <script>
+/* ===== TÀI KHOẢN GIÁO VIÊN + KHO TÀI LIỆU =====
+   Cần: DOCS_URL trong config.js (link Apps Script của file "Tài liệu giáo viên"). */
+(function(){
+const LOAI=[["Giáo án","📄"],["Kế hoạch bài dạy","🗓️"],["Bài giảng điện tử","💻"],["Tài liệu khác","📎"]];
+/* Các môn học THCS theo Chương trình GDPT 2018. pm = phân môn (nếu có). */
+const MON=[
+ {m:"Ngữ văn"},{m:"Toán"},{m:"Ngoại ngữ 1 (Tiếng Anh)"},{m:"Giáo dục công dân"},
+ {m:"Lịch sử và Địa lí",pm:["Lịch sử","Địa lí"]},
+ {m:"Khoa học tự nhiên",pm:["Vật lí","Hóa học","Sinh học"]},
+ {m:"Công nghệ"},{m:"Tin học"},{m:"Giáo dục thể chất"},
+ {m:"Nghệ thuật",pm:["Âm nhạc","Mỹ thuật"]},
+ {m:"Hoạt động trải nghiệm, hướng nghiệp"},{m:"Nội dung giáo dục của địa phương"},
+ {m:"Tiếng dân tộc thiểu số"},{m:"Ngoại ngữ 2"},{m:"Tài liệu chung (nhiều môn)"}];
+const KHOI=[["6","Lớp 6"],["7","Lớp 7"],["8","Lớp 8"],["9","Lớp 9"],["Chung","Nhiều khối"]];
+const ALLOW=["doc","docx","xls","xlsx","ppt","pptx","pdf"],MAXF=8*1024*1024,MAXN=3,PERT=9;
+const ICO={doc:"📄",docx:"📄",xls:"📊",xlsx:"📊",ppt:"📽️",pptx:"📽️",pdf:"📕",link:"🔗"};
+const F={loai:"",mon:"",pm:"",khoi:"",q:""};
+let DOCS=[],locked=false,pgT=1,S=null,got=false;
+try{S=JSON.parse(localStorage.getItem("dl_s")||"null")}catch(e){}
+const saveS=()=>{try{S?localStorage.setItem("dl_s",JSON.stringify(S)):localStorage.removeItem("dl_s")}catch(e){}};
+const nm=s=>S&&S.name?S.name:"";
+
+async function api(body,ms){
+ if(!CONFIG.docsUrl)throw new Error("nocfg");
+ const ac=new AbortController(),t=setTimeout(()=>ac.abort(),ms||40000);
+ try{const r=await fetch(CONFIG.docsUrl,{method:"POST",body:JSON.stringify(body),signal:ac.signal});return await r.json()}
+ finally{clearTimeout(t)}}
+const NOCFG="Kho tài liệu chưa được kết nối (thiếu DOCS_URL trong config.js).";
+
+/* ---------- thanh tài khoản ở banner ---------- */
+function acct(){const a=$("#acct");if(!a)return;
+ a.innerHTML=S?'<span class="who">Xin chào, <b>'+esc(S.name)+'</b></span><button data-au="post">⬆ Đăng tài liệu</button><button data-au="out">Thoát</button>'
+  :'<button data-au="login">Đăng nhập</button><button class="pri" data-au="reg">Đăng ký</button>'}
+
+/* ---------- cửa sổ bật lên ---------- */
+function dlg(html){let d=document.getElementById("reg");if(d)d.remove();d=document.createElement("div");d.id="reg";
+ d.innerHTML='<div class="dlg">'+html+'</div>';document.body.appendChild(d);return d}
+function done(d,title,msg){const x=d.querySelector(".dlg");x.innerHTML='<h3></h3><p class="meta" style="font-size:15px"></p><div class="acts"><button class="p" id="dok">Xong</button></div>';
+ x.querySelector("h3").textContent=title;x.querySelector("p").textContent=msg;$("#dok").onclick=()=>d.remove()}
+
+function openLogin(){
+ const d=dlg('<h3>🔐 Đăng nhập giáo viên</h3><input id="lu" placeholder="Tên đăng nhập" autocomplete="username" maxlength="30" autocapitalize="none"><input id="lp" type="password" placeholder="Mật khẩu" autocomplete="current-password" maxlength="40"><div class="acts"><button class="p" id="lgo">Đăng nhập</button><button id="lx">Đóng</button></div><button class="lnk2" id="l2r">Chưa có tài khoản? Đăng ký</button>');
+ $("#lx").onclick=()=>d.remove();$("#l2r").onclick=openReg;$("#lu").focus();
+ const go=async()=>{const user=$("#lu").value.trim(),pass=$("#lp").value;
+  if(!user||!pass)return toast("Hãy điền tên đăng nhập và mật khẩu.");
+  const b=$("#lgo");b.disabled=true;b.textContent="Đang đăng nhập…";
+  try{const r=await api({action:"login",user,pass});
+   if(!r.ok){b.disabled=false;b.textContent="Đăng nhập";return toast(r.msg||"Không đăng nhập được.")}
+   S={token:r.token,name:r.name,user:r.user};saveS();acct();d.remove();toast("Xin chào "+r.name+"!");reload();render()}
+  catch(e){b.disabled=false;b.textContent="Đăng nhập";toast(e.message==="nocfg"?NOCFG:"Chưa kết nối được, hãy kiểm tra mạng rồi thử lại.")}};
+ $("#lgo").onclick=go;$("#lp").addEventListener("keydown",e=>{if(e.key==="Enter")go()})}
+
+function openReg(){
+ const d=dlg('<h3>📝 Đăng ký tài khoản giáo viên</h3><input id="gn" placeholder="Họ và tên" autocomplete="name" maxlength="60"><input id="gu" placeholder="Tên đăng nhập (chữ thường không dấu, ví dụ: nguyen.lan)" maxlength="20" autocapitalize="none" autocomplete="username"><input id="gp" type="password" placeholder="Mật khẩu (từ 6 ký tự)" autocomplete="new-password" maxlength="40"><input id="gp2" type="password" placeholder="Nhập lại mật khẩu" autocomplete="new-password" maxlength="40"><select id="gt">'+teamOpts()+'</select><input id="gh" type="tel" inputmode="numeric" placeholder="Số điện thoại (không bắt buộc)" maxlength="12"><input class="hp" id="gw" tabindex="-1" autocomplete="off" aria-hidden="true"><p class="meta">Tài khoản dành cho giáo viên nhà trường. Sau khi gửi, thư viện sẽ duyệt rồi thầy cô mới đăng nhập được.</p><div class="acts"><button class="p" id="ggo">Gửi đăng ký</button><button id="gx">Đóng</button></div><button class="lnk2" id="g2l">Đã có tài khoản? Đăng nhập</button>');
+ $("#gx").onclick=()=>d.remove();$("#g2l").onclick=openLogin;$("#gn").focus();
+ $("#ggo").onclick=async()=>{
+  const name=$("#gn").value.trim(),user=$("#gu").value.trim().toLowerCase(),pass=$("#gp").value,team=$("#gt").value,phone=$("#gh").value.replace(/[\s.\-]/g,"");
+  if(name.length<2)return toast("Hãy điền họ và tên.");
+  if(!/^[a-z0-9._]{4,20}$/.test(user))return toast("Tên đăng nhập 4 đến 20 ký tự: chữ thường không dấu, số, dấu chấm hoặc gạch dưới.");
+  if(pass.length<6)return toast("Mật khẩu cần từ 6 ký tự.");
+  if(pass!==$("#gp2").value)return toast("Hai lần nhập mật khẩu chưa giống nhau.");
+  if(!team)return toast("Hãy chọn tổ bộ môn.");
+  if(phone&&!/^0\d{9}$/.test(phone))return toast("Số điện thoại gồm 10 chữ số, bắt đầu bằng số 0.");
+  const b=$("#ggo");b.disabled=true;b.textContent="Đang gửi…";
+  try{const r=await api({action:"register",name,user,pass,team,phone,hp:$("#gw").value});
+   if(!r.ok){b.disabled=false;b.textContent="Gửi đăng ký";return toast(r.msg||"Chưa đăng ký được.")}
+   done(d,"Đã gửi đăng ký ✔","Tài khoản "+user+" đang chờ thư viện duyệt. Khi được duyệt, thầy cô đăng nhập bằng tên đăng nhập và mật khẩu vừa tạo.")}
+  catch(e){b.disabled=false;b.textContent="Gửi đăng ký";toast(e.message==="nocfg"?NOCFG:"Chưa kết nối được, hãy kiểm tra mạng rồi thử lại.")}}}
+
+async function logout(){const t=S&&S.token;S=null;saveS();acct();toast("Đã đăng xuất.");reload();
+ try{if(t&&CONFIG.docsUrl)await api({action:"logout",token:t},15000)}catch(e){}}
+
+/* ---------- đăng tài liệu (kéo thả hoặc dán link) ---------- */
+let FILES=[];
+const fmtMB=n=>n>=1048576?(n/1048576).toFixed(1)+" MB":Math.max(1,Math.round(n/1024))+" KB";
+function renderFiles(){const el=$("#ufl");if(!el)return;
+ el.innerHTML=FILES.map((f,i)=>'<div><span>'+(ICO[f.name.split(".").pop().toLowerCase()]||"📄")+" "+esc(f.name)+" ("+fmtMB(f.size)+')</span><button data-ux="'+i+'" aria-label="Bỏ tệp" title="Bỏ tệp">✕</button></div>').join("")}
+function addFiles(list){for(const f of list){
+  const ext=(f.name.split(".").pop()||"").toLowerCase();
+  if(ALLOW.indexOf(ext)<0){toast("“"+f.name+"”: chỉ nhận Word, Excel, PowerPoint hoặc PDF.");continue}
+  if(f.size>MAXF){toast("“"+f.name+"” nặng "+fmtMB(f.size)+", tối đa 8 MB mỗi tệp.");continue}
+  if(FILES.length>=MAXN){toast("Mỗi lần đăng tối đa "+MAXN+" tệp.");break}
+  if(FILES.some(x=>x.name===f.name&&x.size===f.size))continue;
+  FILES.push(f)}renderFiles()}
+const readB64=f=>new Promise((ok,no)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(",")[1]||"");r.onerror=()=>no(r.error);r.readAsDataURL(f)});
+
+function openPost(){
+ if(!S){toast("Hãy đăng nhập để đăng tài liệu.");return openLogin()}
+ FILES=[];
+ const d=dlg('<h3>⬆ Đăng tài liệu</h3>'
+  +'<select id="uk">'+LOAI.map(l=>'<option>'+l[0]+'</option>').join("")+'</select>'
+  +'<select id="um"><option value="">Chọn môn học</option>'+MON.map(x=>'<option>'+esc(x.m)+'</option>').join("")+'</select>'
+  +'<select id="up" style="display:none"></select>'
+  +'<select id="ukh"><option value="">Chọn khối lớp</option>'+KHOI.map(k=>'<option value="'+k[0]+'">'+k[1]+'</option>').join("")+'</select>'
+  +'<input id="ut" placeholder="Tiêu đề (ví dụ: Bài 5 – Tốc độ chuyển động)" maxlength="120">'
+  +'<textarea id="uc" placeholder="Mô tả ngắn (không bắt buộc)" maxlength="500" style="min-height:64px"></textarea>'
+  +'<div class="udz" id="udz" tabindex="0" role="button" aria-label="Chọn tệp hoặc kéo thả vào đây"><b>Kéo thả tệp vào đây</b> hoặc bấm để chọn<br>Word, Excel, PowerPoint, PDF · tối đa 3 tệp · mỗi tệp dưới 8 MB</div>'
+  +'<input id="ufi" type="file" multiple accept=".doc,.docx,.xls,.xlsx,.ppt,.pptx,.pdf" style="display:none">'
+  +'<div class="ufl" id="ufl"></div>'
+  +'<div class="lbl">Hoặc dán link tài liệu (Google Drive, Canva… mỗi dòng một link, tối đa 3)</div>'
+  +'<textarea id="ulk" placeholder="https://" maxlength="900" style="min-height:56px"></textarea>'
+  +'<label class="ck"><input type="checkbox" id="uok"><span>Tài liệu do mình soạn hoặc được phép chia sẻ. Tên thầy cô sẽ hiện cùng tài liệu.</span></label>'
+  +'<div class="acts"><button class="p" id="ugo">Đăng tài liệu</button><button id="ux">Đóng</button></div>');
+ $("#ux").onclick=()=>d.remove();
+ $("#um").addEventListener("change",()=>{const m=MON.find(x=>x.m===$("#um").value),s=$("#up");
+  if(m&&m.pm){s.style.display="";s.innerHTML='<option value="">Chọn phân môn</option>'+m.pm.map(p=>"<option>"+p+"</option>").join("")}else{s.style.display="none";s.innerHTML=""}});
+ const z=$("#udz"),inp=$("#ufi");
+ z.onclick=()=>inp.click();z.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();inp.click()}});
+ ["dragenter","dragover"].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.add("on")}));
+ ["dragleave","drop"].forEach(ev=>z.addEventListener(ev,e=>{e.preventDefault();z.classList.remove("on")}));
+ z.addEventListener("drop",e=>addFiles(e.dataTransfer.files));
+ inp.onchange=()=>{addFiles(inp.files);inp.value=""};
+ $("#ufl").addEventListener("click",e=>{const x=e.target.closest("[data-ux]");if(x){FILES.splice(+x.dataset.ux,1);renderFiles()}});
+ $("#ugo").onclick=async()=>{
+  const loai=$("#uk").value,mon=$("#um").value,pm=$("#up").value,khoi=$("#ukh").value,t=$("#ut").value.trim(),mota=$("#uc").value.trim();
+  const links=$("#ulk").value.split(/\s+/).filter(Boolean);
+  if(!mon)return toast("Hãy chọn môn học.");
+  if($("#up").style.display!=="none"&&!pm)return toast("Hãy chọn phân môn.");
+  if(!khoi)return toast("Hãy chọn khối lớp.");
+  if(t.length<5)return toast("Hãy điền tiêu đề (từ 5 ký tự).");
+  if(links.length>3)return toast("Tối đa 3 link.");
+  if(links.some(x=>!/^https:\/\/\S+$/i.test(x)))return toast("Link phải bắt đầu bằng https://");
+  if(!FILES.length&&!links.length)return toast("Hãy kéo thả tệp hoặc dán link tài liệu.");
+  if(!$("#uok").checked)return toast("Hãy tích vào ô cam đoan ở cuối form.");
+  const b=$("#ugo");b.disabled=true;b.textContent="Đang tải lên… (có thể mất vài chục giây)";
+  try{
+   const files=[];for(const f of FILES)files.push({name:f.name,data:await readB64(f)});
+   const r=await api({action:"upload",token:S.token,loai,mon,pm,khoi,t,mota,links,files},180000);
+   if(!r.ok){b.disabled=false;b.textContent="Đăng tài liệu";if(/đăng nhập/i.test(r.msg||"")){S=null;saveS();acct()}return toast(r.msg||"Chưa đăng được.")}
+   FILES=[];done(d,"Đã đăng tài liệu ✔","Tài liệu “"+t+"” đã hiện trong Kho tài liệu.");
+   F.loai=F.mon=F.pm=F.khoi=F.q="";reload(true);go()}
+  catch(e){b.disabled=false;b.textContent="Đăng tài liệu";toast(e.message==="nocfg"?NOCFG:"Chưa gửi được (mạng yếu hoặc tệp nặng). Hãy thử lại, hoặc gửi tệp nhỏ hơn.")}}}
+
+/* ---------- tải và hiển thị danh sách ---------- */
+async function reload(go2){if(!CONFIG.docsUrl){got=true;render();return}
+ try{const r=await api({action:"list",token:S&&S.token},40000);
+  if(r.ok){DOCS=r.docs||[];locked=!!r.locked;got=true}}catch(e){}
+ render()}
+const cnt=f=>DOCS.filter(f).length;
+function menuHTML(){
+ const mm=MON.map(x=>{const on=F.mon===x.m;
+  let h='<button class="dm-i'+(on&&!F.pm?' on':'')+'" data-dm="'+esc(x.m)+'"><span>'+esc(x.m)+'</span><b>'+cnt(d=>d.mon===x.m)+'</b></button>';
+  if(on&&x.pm)h+=x.pm.map(p=>'<button class="dm-i sub'+(F.pm===p?' on':'')+'" data-dp="'+esc(p)+'"><span>'+esc(p)+'</span><b>'+cnt(d=>d.mon===x.m&&d.pm===p)+'</b></button>').join("");
+  return h}).join("");
+ return '<div class="dm-h">📁 Tài liệu</div><button class="btnp dm-up" data-au="post">⬆ Đăng tài liệu</button>'
+  +'<div class="dm-s">Loại tài liệu</div><button class="dm-i'+(!F.loai?' on':'')+'" data-dl=""><span>Tất cả</span><b>'+DOCS.length+'</b></button>'
+  +LOAI.map(l=>'<button class="dm-i'+(F.loai===l[0]?' on':'')+'" data-dl="'+esc(l[0])+'"><span>'+l[1]+' '+l[0]+'</span><b>'+cnt(d=>d.loai===l[0])+'</b></button>').join("")
+  +'<div class="dm-s">Môn học · GDPT 2018</div><button class="dm-i'+(!F.mon?' on':'')+'" data-dm=""><span>Tất cả các môn</span></button>'+mm}
+function filtered(){const q=nz(F.q.trim());
+ return DOCS.filter(d=>(!F.loai||d.loai===F.loai)&&(!F.mon||d.mon===F.mon)&&(!F.pm||d.pm===F.pm)&&(!F.khoi||d.khoi===F.khoi)&&(!q||nz(d.t+" "+d.mota+" "+d.nguoi+" "+d.mon+" "+d.pm).includes(q)))}
+function card(d,i){
+ const kl=(KHOI.find(k=>k[0]===d.khoi)||[0,d.khoi])[1],ic=(LOAI.find(l=>l[0]===d.loai)||[0,"📄"])[1];
+ let f="";
+ if(locked&&d.n)f='<div class="dlock">🔒 Đăng nhập tài khoản giáo viên để xem và tải tệp ('+d.n+' tệp đính kèm).</div>';
+ else f=d.tep.map((x,j)=>x.k==="file"
+   ?'<div class="fl2"><span>'+(ICO[x.e]||"📄")+" "+esc(x.n)+'</span><button class="dac" data-dv="'+i+":"+j+'">👁 Xem</button><a class="dac" target="_blank" rel="noopener" href="https://drive.google.com/uc?export=download&id='+encodeURIComponent(x.id)+'">⬇ Tải</a></div>'
+   :'<div class="fl2"><span>🔗 '+esc(x.u.replace(/^https:\/\//,""))+'</span><a class="dac" target="_blank" rel="noopener noreferrer" href="'+esc(x.u)+'">Mở link</a></div>').join("");
+ const own=S&&(S.user===d.user);
+ return '<article class="card dc"><div class="body"><div class="dc-t"><span class="dc-i">'+ic+'</span><span class="bv-t">'+esc(d.loai)+'</span></div>'
+  +'<h3>'+esc(d.t)+'</h3><div class="meta">'+esc(d.mon+(d.pm?" › "+d.pm:"")+" · "+kl)+'</div>'
+  +'<div class="meta">'+esc(d.nguoi+(d.to?" · "+d.to:"")+" · "+d.ngay)+'</div>'
+  +(d.mota?'<div class="desc">'+esc(d.mota)+'</div>':'')+'<div style="margin-top:6px">'+f+'</div>'
+  +(own?'<div class="acts"><button class="dac x" data-dx="'+esc(d.id)+'">🗑 Xóa bài này</button></div>':'')+'</div></article>'}
+function render(){
+ const m=menuHTML(),a=$("#dmenu"),s=$("#sl");
+ if(a){const open=a.hasAttribute("open");a.innerHTML='<summary>📁 Lọc tài liệu</summary>'+m;if(open)a.setAttribute("open","")}
+ if(s)s.innerHTML=m;
+ const kc=$("#dkhoi");if(kc)kc.innerHTML=[["","Tất cả"]].concat(KHOI).map(k=>'<button class="chip'+(F.khoi===k[0]?' on':'')+'" data-dk="'+k[0]+'">'+k[1]+'</button>').join("");
+ const g=$("#dgrid2");if(!g)return;
+ if(!CONFIG.docsUrl){g.style.display="block";g.innerHTML='<p class="empty">📁 '+NOCFG+'</p>';$("#dsum").innerHTML="";$("#dpager2").innerHTML="";return}
+ if(!got){g.style.display="block";g.innerHTML='<p class="empty">Đang tải danh sách tài liệu…</p>';return}
+ const L=filtered(),pages=Math.max(1,Math.ceil(L.length/PERT));if(pgT>pages)pgT=pages;
+ const act=[F.loai,F.mon&&(F.mon+(F.pm?" › "+F.pm:"")),F.khoi&&(KHOI.find(k=>k[0]===F.khoi)||[0,""])[1]].filter(Boolean);
+ $("#dsum").innerHTML='<span><b>'+L.length+'</b> tài liệu'+(act.length?' · '+esc(act.join(" · ")):"")+'</span>'+((act.length||F.q)?'<button data-dx0="1">Xóa bộ lọc</button>':"");
+ if(!L.length){g.style.display="block";g.innerHTML='<p class="empty">'+(DOCS.length?"Chưa có tài liệu nào ở mục này.":"📁 Chưa có tài liệu nào. Thầy cô hãy đăng nhập và đăng tài liệu đầu tiên nhé!")+'</p>'}
+ else{g.style.display="";g.innerHTML=L.slice((pgT-1)*PERT,pgT*PERT).map(d=>card(d,DOCS.indexOf(d))).join("")}
+ $("#dpager2").innerHTML=pager(pgT,pages,"t")}
+function go(){pgT=1;if($("#vt").style.display==="none")view("t");else render();
+ const t=document.getElementById("tabs");if(t)t.scrollIntoView({behavior:"smooth",block:"start"})}
+window.docsShow=()=>{render();if(!got||!DOCS.length)reload()};
+window.docPage=n=>{pgT=n;render()};
+
+function viewer(d,x){
+ const old=document.getElementById("rd");if(old)old.remove();
+ const v=document.createElement("div");v.id="rd";
+ v.innerHTML='<div class="rh"><b></b><a target="_blank" rel="noopener">Mở tab mới</a><a class="dl" target="_blank" rel="noopener">Tải về</a><button id="rdx">Đóng</button></div><iframe allowfullscreen></iframe>';
+ v.querySelector("b").textContent=d.t+" – "+x.n;
+ v.querySelector("a").href="https://drive.google.com/file/d/"+encodeURIComponent(x.id)+"/view";
+ v.querySelector("a.dl").href="https://drive.google.com/uc?export=download&id="+encodeURIComponent(x.id);
+ v.querySelector("iframe").src="https://drive.google.com/file/d/"+encodeURIComponent(x.id)+"/preview";
+ document.body.appendChild(v);$("#rdx").onclick=()=>v.remove()}
+
+document.addEventListener("click",async e=>{const t=s=>e.target.closest(s);
+ const au=t("[data-au]");
+ if(au){const k=au.dataset.au;if(k==="login")openLogin();else if(k==="reg")openReg();else if(k==="out")logout();else if(k==="post")openPost();return}
+ const dl=t("[data-dl]"),dm=t("[data-dm]"),dp=t("[data-dp]"),dk=t("[data-dk]"),dv=t("[data-dv]"),dx=t("[data-dx]"),d0=t("[data-dx0]");
+ if(dl){F.loai=dl.dataset.dl;go()}
+ else if(dm){F.mon=dm.dataset.dm;F.pm="";go()}
+ else if(dp){F.pm=dp.dataset.dp;go()}
+ else if(dk){F.khoi=dk.dataset.dk;pgT=1;render()}
+ else if(d0){F.loai=F.mon=F.pm=F.khoi=F.q="";const q=$("#dq");if(q)q.value="";pgT=1;render()}
+ else if(dv){const [i,j]=dv.dataset.dv.split(":").map(Number),d=DOCS[i];if(d&&d.tep[j])viewer(d,d.tep[j])}
+ else if(dx){if(!confirm("Xóa tài liệu này khỏi kho?"))return;
+  try{const r=await api({action:"del",token:S&&S.token,id:dx.dataset.dx});if(r.ok){toast("Đã xóa.");reload(true)}else toast(r.msg||"Chưa xóa được.")}catch(err){toast("Chưa kết nối được.")}}});
+const dq=$("#dq");if(dq)dq.addEventListener("input",e=>{F.q=e.target.value;pgT=1;render()});
+
+const dm0=$("#dmenu");if(dm0&&!matchMedia("(min-width:760px)").matches)dm0.removeAttribute("open");
+acct();render();
+if(CONFIG.docsUrl){reload();
+ if(S)api({action:"me",token:S.token},20000).then(r=>{if(!r.ok){S=null;saveS();acct();reload()}}).catch(()=>{})}
+})();
+</script>
+<script>
 /* ===== NÚT CUỘN TRANG + BẤM SỐ TRANG ===== */
 (function(){
 const box=document.createElement('div');box.className='scrl';
@@ -606,7 +886,7 @@ window.addEventListener('scroll',chk,{passive:true});window.addEventListener('re
 up.onclick=()=>window.scrollTo({top:0,behavior:'smooth'});
 dn.onclick=()=>window.scrollTo({top:document.documentElement.scrollHeight,behavior:'smooth'});
 document.addEventListener('click',e=>{const p=e.target.closest('[data-pg]');if(!p||p.disabled)return;
- const n=+p.dataset.pg;if(p.dataset.pk==='d'){pgD=n;drawDev()}else{pg=n;draw()}
+ const n=+p.dataset.pg;if(p.dataset.pk==='d'){pgD=n;drawDev()}else if(p.dataset.pk==='t'){window.docPage&&window.docPage(n)}else{pg=n;draw()}
  const t=document.getElementById('tabs');if(t)t.scrollIntoView({behavior:'smooth',block:'start'});setTimeout(chk,400)});
 })();
 </script>
