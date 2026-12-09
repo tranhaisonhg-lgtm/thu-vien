@@ -245,7 +245,7 @@ nav#sl.side{display:none}
 <div id="vt" style="display:none">
 <div class="dhead"><h2>📁 Kho tài liệu của thầy cô</h2><p class="meta">Giáo án, kế hoạch bài dạy, bài giảng điện tử theo từng môn học cấp THCS (Chương trình GDPT 2018). Giáo viên đăng nhập để đăng tài liệu.</p></div>
 <div class="dwrap"><details class="dmenu" id="dmenu" open></details>
-<div class="dmain"><div class="bar"><input id="dq" type="search" placeholder="Tìm tên tài liệu, người đăng…" aria-label="Tìm tài liệu"><button class="btnp" data-au="post">⬆ Đăng tài liệu</button></div>
+<div class="dmain"><div class="bar"><input id="dsearch" type="search" placeholder="Tìm tên tài liệu, người đăng…" aria-label="Tìm tài liệu"><button class="btnp" data-au="post">⬆ Đăng tài liệu</button></div>
 <div class="chips" id="dkhoi"></div><div class="dsum" id="dsum"></div>
 <div class="grid" id="dgrid2"></div><div class="pager" id="dpager2"></div></div></div>
 </div>
@@ -261,6 +261,9 @@ const CONFIG={
   sheetUrl:(window.SHEET_URL||""),   // link Apps Script nằm trong file config.js, không cần sửa ở đây
   campuses:["Trường chính","Phân hiệu 1","Phân hiệu 2"],  // tên các điểm trường/phân hiệu (sửa cho đúng)
   teams:["Tổ KHTN","Tổ KHXH","Tổ bộ môn chung"],  // danh sách tổ bộ môn (hiện ở ô chọn của giáo viên)
+  /* Danh sách giáo viên để gợi ý tên khi đăng ký mượn (không bắt buộc, giúp ghi tên thống nhất trong sổ).
+     Mỗi người: {t:"Họ và tên", m:"Môn dạy", to:"Tổ"}, ví dụ {t:"Nguyễn Văn A", m:"Toán", to:"Tổ KHTN"} */
+  gv:[],
   zalo:"0963047578"            // số Zalo của thư viện, ví dụ 0912345678
 };
 /* Danh sách đồ dùng, thiết bị cho giáo viên mượn: sửa, thêm, xóa theo thực tế.
@@ -541,27 +544,33 @@ function drawDev(){
  const pages=Math.max(1,Math.ceil(f.length/PER));if(pgD>pages)pgD=pages;
  $('#dgrid').innerHTML=f.slice((pgD-1)*PER,pgD*PER).map(({x,i})=>`<div class="card">${x.imgs&&x.imgs.length?`<button class="dimg" data-dg="${i}" aria-label="Xem ảnh ${esc(x.t)}"><img src="${esc(x.imgs[0])}" alt="" loading="lazy" onerror="this.parentNode.remove()">${x.imgs.length>1?`<span class="dn">${x.imgs.length} ảnh</span>`:''}</button>`:''}<div class="body"><h3>${esc(x.t)}</h3><div class="meta">${esc([x.m,x.g].filter(Boolean).join(' · '))}${x.sl?' · Có '+esc(x.sl)+(x.u?' '+esc(x.u.toLowerCase()):''):''}</div><div class="desc">${esc(x.d||'')}</div><div class="acts"><button class="p" data-d="${i}">Đăng ký mượn</button></div></div></div>`).join('')
   ||'<div class="empty">Không thấy thiết bị trong danh mục.<br><br><button class="p" data-d="-1">➕ Đăng ký mượn “'+esc($('#dsq').value.trim()||'thiết bị khác')+'” (ngoài danh mục)</button></div>';$('#dpager').innerHTML=pager(pgD,pages,'d')}
+const MON_DAY=['Ngữ văn','Toán','Ngoại ngữ 1 (Tiếng Anh)','Giáo dục công dân','Lịch sử và Địa lí','Khoa học tự nhiên','Công nghệ','Tin học','Giáo dục thể chất','Âm nhạc','Mỹ thuật','Hoạt động trải nghiệm, hướng nghiệp','Nội dung giáo dục địa phương','Tiếng dân tộc thiểu số','Ngoại ngữ 2'];
 function openDev(i){const cu=i<0,x=cu?{t:($('#dsq').value||'').trim()}:EQUIP[i],max=cu?99:(x.sl||99);let d=document.getElementById('reg');if(d)d.remove();d=document.createElement('div');d.id='reg';
- d.innerHTML='<div class="dlg"><h3></h3>'+(cu?'<input id="di" placeholder="Tên thiết bị cần mượn" maxlength="100">':'')+'<input id="dn" placeholder="Họ tên giáo viên" autocomplete="name" maxlength="60"><select id="dc">'+campusOpts()+'</select><select id="dd">'+teamOpts()+'</select><label class="meta" for="dq">Số lượng (tối đa '+max+')</label><input id="dq" type="number" inputmode="numeric" min="1" max="'+max+'" value="1"><label class="meta" for="df">Ngày mượn</label><input id="df" type="date"><label class="meta" for="dt">Ngày hẹn trả</label><input id="dt" type="date"><input id="dm" placeholder="Mục đích / tiết dạy (không bắt buộc)" maxlength="100"><div class="acts"><button class="p" id="rs">Đăng ký</button><button id="rx">Đóng</button></div></div>';
+ d.innerHTML='<div class="dlg"><h3></h3>'+(cu?'<input id="di" placeholder="Tên thiết bị cần mượn" maxlength="100">':'')+'<input id="dn" list="gvlist" placeholder="Họ tên giáo viên" autocomplete="off" maxlength="60"><datalist id="gvlist">'+(CONFIG.gv||[]).map(g=>'<option value="'+esc(g.t)+'">').join('')+'</datalist><datalist id="monlist">'+MON_DAY.map(m=>'<option value="'+esc(m)+'">').join('')+'</datalist><select id="dc">'+campusOpts()+'</select><select id="dd">'+teamOpts()+'</select><input id="dgm" list="monlist" placeholder="Môn dạy (ví dụ: Toán)" maxlength="40"><label class="meta" for="dq">Số lượng (tối đa '+max+')</label><input id="dq" type="number" inputmode="numeric" min="1" max="'+max+'" value="1"><label class="meta" for="df">Ngày mượn</label><input id="df" type="date"><label class="meta" for="dt">Ngày hẹn trả</label><input id="dt" type="date"><div class="meta" style="margin-top:4px"><b>Thông tin tiết dạy</b> (ghi vào sổ theo dõi sử dụng thiết bị)</div><input id="dbai" placeholder="Tên bài / tiết dạy (ví dụ: Bài 5 – Tốc độ chuyển động)" maxlength="150"><input id="dpp" placeholder="Tiết theo PPCT (ví dụ: 12)" maxlength="20"><input id="dlop" placeholder="Dạy lớp (ví dụ: 7A hoặc 7A, 7B)" maxlength="40"><input id="dm" placeholder="Ghi chú thêm (không bắt buộc)" maxlength="100"><div class="acts"><button class="p" id="rs">Đăng ký</button><button id="rx">Đóng</button></div></div>';
  document.body.appendChild(d);d.querySelector('h3').textContent=cu?'Mượn thiết bị ngoài danh mục':'Mượn thiết bị: '+x.t;if(cu){$('#di').value=x.t;$('#dm').maxLength=80}
- $('#df').value=todayStr();$('#df').min=todayStr();$('#dt').value=todayStr();$('#dt').min=todayStr();
+ $('#df').value=todayStr();$('#df').min='2025-01-01';$('#dt').value=todayStr();$('#dt').min='2025-01-01';
  $('#df').addEventListener('change',()=>{if($('#dt').value<$('#df').value)$('#dt').value=$('#df').value;$('#dt').min=$('#df').value});
  $('#rx').onclick=()=>d.remove();
+ $('#dn').addEventListener('input',()=>{const k=nz($('#dn').value),g=(CONFIG.gv||[]).find(x=>nz(x.t)===k);if(g){if(g.m)$('#dgm').value=g.m;if(g.to&&[...$('#dd').options].some(o=>o.value===g.to))$('#dd').value=g.to}});
  $('#rs').onclick=async()=>{
-  const teacher=$('#dn').value.trim(),dept=$('#dd').value,qty=parseInt($('#dq').value,10),from=$('#df').value,to=$('#dt').value,note=$('#dm').value.trim();
+  const teacher=$('#dn').value.trim(),dept=$('#dd').value,qty=parseInt($('#dq').value,10),from=$('#df').value,to=$('#dt').value,note=$('#dm').value.trim(),mon=$('#dgm').value.trim(),bai=$('#dbai').value.trim(),ppct=$('#dpp').value.trim(),lop=$('#dlop').value.trim();
   const campus=$('#dc').value,name=cu?$('#di').value.trim():x.t;
   if(!name)return toast('Hãy điền tên thiết bị.');
   if(!teacher)return toast('Hãy điền họ tên giáo viên.');
   if(!campus)return toast('Hãy chọn phân hiệu.');
   if(!dept)return toast('Hãy chọn tổ bộ môn.');
+  if(!mon)return toast('Hãy điền môn dạy.');
+  if(bai.length<3)return toast('Hãy điền tên bài / tiết dạy.');
+  if(!ppct)return toast('Hãy điền tiết theo PPCT.');
+  if(!lop)return toast('Hãy điền lớp dạy.');
   if(!(qty>=1&&qty<=max))return toast('Số lượng phải từ 1 đến '+max+'.');
   if(!from||!to)return toast('Hãy chọn ngày mượn và ngày hẹn trả.');
-  if(from<todayStr())return toast('Ngày mượn không được trước hôm nay.');
+  if(from<'2025-01-01')return toast('Ngày mượn phải từ 01/01/2025 trở đi.');
   if(to<from)return toast('Ngày hẹn trả phải sau hoặc cùng ngày mượn.');
   if(!CONFIG.sheetUrl)return toast('Thư viện chưa cài đường dẫn trang tính.');
   const btn=$('#rs');btn.disabled=true;btn.textContent='Đang gửi…';
   try{
-   await fetch(CONFIG.sheetUrl,{method:'POST',mode:'no-cors',body:new URLSearchParams({type:'device',campus,teacher,dept,item:name,qty,from,to,note:cu?('[Ngoài danh mục] '+note).trim():note})});
+   await fetch(CONFIG.sheetUrl,{method:'POST',mode:'no-cors',body:new URLSearchParams({type:'device',campus,teacher,dept,mon,bai,ppct,lop,item:name,qty,from,to,note:cu?('[Ngoài danh mục] '+note).trim():note})});
    const dlg=d.querySelector('.dlg');dlg.innerHTML='<h3></h3><p class="meta" style="font-size:15px"></p><div class="acts"><button class="p" id="rx2">Xong</button></div>';
    dlg.querySelector('h3').textContent='Đã gửi đăng ký ✔';
    dlg.querySelector('p').textContent=qty+' × '+name+', mượn từ '+from.split('-').reverse().join('/')+' đến '+to.split('-').reverse().join('/')+'. Thầy cô đến nhận thiết bị và trả đúng hẹn.';
@@ -943,11 +952,11 @@ document.addEventListener("click",async e=>{const t=s=>e.target.closest(s);
  else if(dm){F.mon=dm.dataset.dm;F.pm="";go()}
  else if(dp){F.pm=dp.dataset.dp;go()}
  else if(dk){F.khoi=dk.dataset.dk;pgT=1;render()}
- else if(d0){F.loai=F.mon=F.pm=F.khoi=F.q="";const q=$("#dq");if(q)q.value="";pgT=1;render()}
+ else if(d0){F.loai=F.mon=F.pm=F.khoi=F.q="";const q=$("#dsearch");if(q)q.value="";pgT=1;render()}
  else if(dv){const [i,j]=dv.dataset.dv.split(":").map(Number),d=DOCS[i];if(d&&d.tep[j])viewer(d,d.tep[j])}
  else if(dx){if(!confirm("Xóa tài liệu này khỏi kho?"))return;
   try{const r=await api({action:"del",token:S&&S.token,id:dx.dataset.dx});if(r.ok){toast("Đã xóa.");reload(true)}else toast(r.msg||"Chưa xóa được.")}catch(err){toast("Chưa kết nối được.")}}});
-const dq=$("#dq");if(dq)dq.addEventListener("input",e=>{F.q=e.target.value;pgT=1;render()});
+const dq=$("#dsearch");if(dq)dq.addEventListener("input",e=>{F.q=e.target.value;pgT=1;render()});
 
 const dm0=$("#dmenu");if(dm0&&!matchMedia("(min-width:760px)").matches)dm0.removeAttribute("open");
 acct();render();
